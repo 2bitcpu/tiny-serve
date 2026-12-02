@@ -1,0 +1,20 @@
+[package]
+name = "tiny-serve"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+argh = { version = "0.1.19", default-features = false, features = ["help"] }
+hyper = { version = "1.13.0", default-features = false, features = ["server", "http1", "http2"] }
+hyper-util = { version = "0.1.21", default-features = false, features = ["tokio", "server-auto", "service"] }
+tokio = { version = "1.54.1", default-features = false, features = ["rt-multi-thread", "net", "macros", "fs", "signal"] }
+tower-http = { version = "0.7.1", default-features = false, features = ["fs", "compression-gzip"] }
+tower-layer = { version = "0.3.3", default-features = false }
+
+[profile.release]
+opt-level = "z"
+debug = false
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
