@@ -23,9 +23,9 @@ struct Args {
     /// publish directory
     publish: PathBuf,
 
-    #[argh(option, short = 'c', default = "true")]
-    /// gzip compression
-    compression: bool,
+    #[argh(switch, short = 'C')]
+    /// disable gzip compression
+    no_compression: bool,
 }
 
 fn get_argh() -> Args {
@@ -94,7 +94,7 @@ async fn main() {
 
     let serve_dir = ServeDir::new(args.publish);
     let service = CompressionLayer::new()
-        .gzip(args.compression)
+        .gzip(!args.no_compression)
         .layer(serve_dir);
 
     let server = async {
