@@ -5,14 +5,11 @@
 ## 使い方
 
 ```sh
-cargo run
+docker build -f dockerfile -t tiny-serve .
+docker run --rm -p 3000:3000 tiny-serve
 ```
 
-デフォルトでは `http://0.0.0.0:3000` を開き、`html` ディレクトリを配信します。
-
-```sh
-cargo run -- --host 127.0.0.1 --port 8080 --publish dist
-```
+`http://localhost:3000` で `html` ディレクトリを配信します。
 
 ## オプション
 
@@ -22,3 +19,16 @@ cargo run -- --host 127.0.0.1 --port 8080 --publish dist
 | `-p` | `--port` | ポート | `3000` |
 | `-d` | `--publish` | 配信するディレクトリ | `html` |
 | `-C` | `--no-compression` | gzip圧縮を無効化 | 無効化しない |
+
+別のディレクトリを配信する場合はマウントします。
+
+```sh
+docker run --rm -p 3000:3000 -v "$(pwd)/dist:/dist" tiny-serve --publish /dist
+```
+
+## 動作確認環境
+
+Apple Silicon の macOS + Colima で動作確認しています。
+
+それ以外の環境での動作は確認していません。
+
